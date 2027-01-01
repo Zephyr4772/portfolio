@@ -260,6 +260,7 @@
   .p2-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
   .p2-card { position: relative; display: flex; flex-direction: column; gap: .45rem; padding: .9rem; color: inherit; text-decoration: none; border: 1px solid var(--gray-200); background: rgba(255,255,255,.8); transition: border-color .2s; }
   .p2-card:hover { border-color: var(--ink); }
+  button.p2-card { text-align: left; font: inherit; }
   .p2-card .corner { position: absolute; }
   .p2-card .tl { top: -1px; left: -1px; } .p2-card .br { bottom: -1px; right: -1px; }
   .p2-card .dots { height: 4.5rem; background-image: radial-gradient(var(--gray-400) 1px, transparent 1.3px); background-size: 6px 6px; opacity: .7; }
@@ -315,6 +316,27 @@
   .spark .line { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); transition: stroke-dashoffset 1.3s ease .15s; }
   .spark .end { fill: var(--ink); opacity: 0; transition: opacity .3s ease 1.4s; }
   .viewer.in .spark .line { stroke-dashoffset: 0; } .viewer.in .spark .area { opacity: .55; } .viewer.in .spark .end { opacity: 1; }
+  /* one fix: the measured result before and after it */
+  .ba { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem .9rem; padding: .9rem 0; border-block: 1px solid var(--gray-200); }
+  .ba-label { grid-column: 1 / -1; margin: 0; font-size: var(--micro); letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500); line-height: 1.5; }
+  .ba b { font-family: 'Orbitron', ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: clamp(1.15rem, 1vw + .6rem, 1.8rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .ba b.was { color: var(--gray-400); }
+  .ba .to { height: 1px; background: var(--ink); position: relative; transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2,.7,.2,1) .1s; }
+  .ba .to::after { content: ""; position: absolute; right: 0; top: -3px; border: solid var(--ink); border-width: 1px 1px 0 0; width: 6px; height: 6px; transform: rotate(45deg); }
+  .viewer.in .ba .to { transform: none; }
+  .all-fixes { align-self: flex-start; }
+  /* the full list, one fold per project */
+  .oss-p { border-bottom: 1px solid var(--gray-200); }
+  .oss-p:first-of-type { border-top: 1px solid var(--gray-200); }
+  .oss-p summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; padding: .8rem .2rem .8rem 0; cursor: pointer; list-style: none; }
+  .oss-p summary::-webkit-details-marker { display: none; }
+  .oss-p summary .row-title { overflow-wrap: anywhere; }
+  .oss-p summary b { font-family: 'Michroma', ui-monospace, monospace; font-weight: 400; font-size: var(--micro); }
+  .oss-p summary b::after { content: "+"; display: inline-block; width: 1.4em; text-align: right; color: var(--gray-500); }
+  .oss-p[open] summary b::after { content: "–"; }
+  .oss-p ul { list-style: none; margin: 0; padding: 0 0 .9rem; display: grid; gap: .7rem; }
+  .oss-p li a { display: block; padding-left: .8rem; border-left: 1px solid var(--gray-300); color: var(--gray-600); text-decoration: none; font-size: var(--body); line-height: 1.5; transition: color .2s, border-color .2s; }
+  .oss-p li a:hover { color: var(--ink); border-color: var(--ink); }
   .p2-mid { display: none; }
   .mid-hint { margin: 0; font-family: 'Michroma', ui-monospace, monospace; font-size: .55rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gray-400); }
   .p2-card { background: transparent; padding: .75rem; gap: .35rem; }
@@ -324,7 +346,7 @@
     .p2-mid { display: flex; grid-column: 2; align-self: stretch; justify-content: center; align-items: flex-end; }
     .p2.live > .p2-mid { pointer-events: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .bt i, .spark .line, .spark .area, .spark .end { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bt i, .ba .to, .spark .line, .spark .area, .spark .end { transition: none; } }
   /* ---- page three: stat panel + the grains build the website ---- */
   .p3 { position: relative; z-index: 15; display: grid; gap: 2rem 3rem; padding: calc(var(--main-py) * 2) var(--pad-x) var(--main-py); }
   .p3-panel { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(.9rem, 2.2vh, 1.5rem); padding: clamp(1.1rem, 1.6vw, 1.6rem); min-width: 0; }
@@ -473,7 +495,7 @@
     .fig { background: transparent; overflow: visible; }
     .fig canvas { display: none; }
     .fig figcaption { background: transparent; }
-    .ix-card .fig { aspect-ratio: auto; height: calc((100vh - 3.6rem - 10rem) / 2); }
+    .ix-card .fig { aspect-ratio: auto; height: calc((100vh - 3.6rem - 10rem) / 3); }
     /* A: big figure left; side figure + text right */
     .layout-a { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: minmax(0, .9fr) auto; }
     .layout-a .f-big { grid-row: 1 / 3; } .layout-a .a-text { display: grid; gap: 1.2rem; }
@@ -502,7 +524,11 @@
     .pj-dots button { padding: .3rem .45rem; }
     .pj-brand b + * { display: none; }
   }
-  @media (max-width: 560px) { .pj-brand { display: none; } }
+  @media (max-width: 560px) {
+    .pj-brand { display: none; }
+    .pj-dots { gap: 0; } .pj-close { font-size: 0; gap: 0; padding: .5rem; }   /* six projects: the close button keeps its icon */
+    .seg button { padding-inline: .6rem; letter-spacing: .1em; } .v-count { white-space: nowrap; }
+  }
   /* ---- page five: experience ---- */
   .p5-stage { aspect-ratio: 16 / 10; }
   #p5-canvas { width: 100%; height: 100%; display: block; }
@@ -608,8 +634,8 @@
     </div>
 
     <div class="stats" id="stats">
-      <div class="stat"><small>01 / Downloads</small><b>34K+</b><span>Downloads of my models on Hugging Face.</span></div>
-      <div class="stat"><small>02 / Open source</small><b>27</b><span>Pull requests merged into ML projects like Ultralytics and kornia.</span></div>
+      <div class="stat"><small>01 / Downloads</small><b>39K+</b><span>Downloads of my models on Hugging Face.</span></div>
+      <div class="stat"><small>02 / Open source</small><b>115</b><span>Pull requests merged into 44 projects, like nnU-Net, ESPnet and Ultralytics.</span></div>
     </div>
 
     <form class="feature chat" id="chat" autocomplete="off">
@@ -666,7 +692,7 @@
     <p class="eyebrow">02 / Open source</p>
     <svg class="corner" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg>
     <h2 class="p2-title font-orbitron" id="p2-title">Shipped<br>in public</h2>
-    <p class="p2-intro">Models, datasets and benchmarks released in the open, with the work that went into them.</p>
+    <p class="p2-intro">115 pull requests merged into 44 projects that other people rely on, plus the models and datasets I released.</p>
     <div class="viewer-wrap">
     <div class="viewer" id="viewer">
       <svg class="corner vtl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg>
@@ -675,10 +701,11 @@
       <svg class="corner vbr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg>
       <div class="viewer-top">
         <div class="seg" role="tablist" aria-label="Show">
-          <button role="tab" aria-selected="true" data-kind="models">Models</button>
+          <button role="tab" aria-selected="true" data-kind="fixes">Fixes</button>
+          <button role="tab" aria-selected="false" data-kind="models">Models</button>
           <button role="tab" aria-selected="false" data-kind="datasets">Datasets</button>
         </div>
-        <span class="v-count" id="v-count">01 / 02</span>
+        <span class="v-count" id="v-count">01 / 09</span>
       </div>
       <div class="viewer-body" id="v-body" aria-live="polite"></div>
     </div>
@@ -690,21 +717,21 @@
   </div>
   <div class="p2-mid" id="p2-mid" aria-hidden="true"><p class="mid-hint">Grab · pull · let go</p></div>
   <div class="p2-cards">
+    <button class="p2-card" type="button" data-open="oss">
+      <svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg>
+      <svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg>
+      <canvas class="slot" data-logo="pr" aria-hidden="true"></canvas>
+      <span class="tag">44 projects</span>
+      <span class="row-title">Merged upstream</span>
+      <span class="p2-card-foot"><span>See all 115</span><svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+    </button>
     <a class="p2-card" href="https://huggingface.co/sinhal" target="_blank" rel="noopener">
       <svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg>
       <svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg>
       <canvas class="slot" data-logo="hf" aria-hidden="true"></canvas>
       <span class="tag">Models · datasets</span>
       <span class="row-title">Hugging Face</span>
-      <span class="p2-card-foot"><span>34K+ downloads</span><svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-    </a>
-    <a class="p2-card" href="https://github.com/Zephyr4772" target="_blank" rel="noopener">
-      <svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg>
-      <svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg>
-      <canvas class="slot" data-logo="pr" aria-hidden="true"></canvas>
-      <span class="tag">Pull requests · 9 projects</span>
-      <span class="row-title">Merged upstream</span>
-      <span class="p2-card-foot"><span>27 merged PRs</span><svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+      <span class="p2-card-foot"><span>39K+ downloads</span><svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     </a>
     <a class="p2-card" href="https://github.com/Zephyr4772" target="_blank" rel="noopener">
       <svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg>
@@ -777,7 +804,7 @@
     <div class="p3-caption">
       <h2 class="p3-title font-orbitron" id="p4-title">Merged upstream</h2>
       <div class="cap-btns">
-      <button class="cta cta-solid" data-projects="0">Explore projects <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+      <button class="cta cta-solid" data-open="oss">See all 115 merged <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
       <a class="cta" href="https://github.com/Zephyr4772" target="_blank" rel="noopener">View GitHub <svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
       </div>
     </div>
@@ -847,7 +874,7 @@
   </div>
   <div class="p6-space" aria-hidden="true"></div>
   <footer class="p6-foot" id="p6-foot">
-    <span>© 2026 Sinhal Joshi</span>
+    <span>© 2027 Sinhal Joshi</span>
     <button class="foot-link" data-open="credits">Credits</button>
     <button class="cta" id="to-top">Back to top <svg class="icon" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
   </footer>
@@ -858,7 +885,7 @@
   <div class="pj-bar">
     <p class="pj-brand"><b class="font-orbitron">PORTFOLIO<sup>˚</sup></b> / Projects</p>
     <nav class="pj-dots" id="pj-dots" aria-label="Spreads">
-      <button data-go="0">Index</button><button data-go="1">01</button><button data-go="2">02</button><button data-go="3">03</button><button data-go="4">04</button>
+      <button data-go="0">Index</button><button data-go="1">01</button><button data-go="2">02</button><button data-go="3">03</button><button data-go="4">04</button><button data-go="5">05</button><button data-go="6">06</button>
     </nav>
     <button class="pj-close" id="pj-close">Back <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </div>
@@ -869,11 +896,11 @@
       <svg class="corner" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg>
       <h2 class="ix-title font-orbitron"><span>Selected</span><span>projects</span></h2>
       <svg class="corner" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg>
-      <p class="ix-intro">Four things I built end to end: what went in, what came out, and what each one can and can't answer.</p>
-      <ol class="toc"><li><button data-go="1"><span>01</span><b>PharmaLens</b><em>Live pharma terminal</em></button></li><li><button data-go="2"><span>02</span><b>Apex F1 Archive</b><em>76 seasons</em></button></li><li><button data-go="3"><span>03</span><b>Dr.Data</b><em>Audit before training</em></button></li><li><button data-go="4"><span>04</span><b>Factory-Sim</b><em>Discrete-event C++20</em></button></li></ol>
+      <p class="ix-intro">Six things I built end to end: what went in, what came out, and what each one can and can't answer.</p>
+      <ol class="toc"><li><button data-go="1"><span>01</span><b>PharmaLens</b><em>Live pharma terminal</em></button></li><li><button data-go="2"><span>02</span><b>Apex F1 Archive</b><em>76 seasons</em></button></li><li><button data-go="3"><span>03</span><b>Dialogue models</b><em>39K+ downloads</em></button></li><li><button data-go="4"><span>04</span><b>Vex AI</b><em>Autonomous agent</em></button></li><li><button data-go="5"><span>05</span><b>Dr.Data</b><em>Audit before training</em></button></li><li><button data-go="6"><span>06</span><b>Factory-Sim</b><em>Discrete-event C++20</em></button></li></ol>
     </div>
     <div class="ix-grid">
-      <a class="ix-card" href="#pj-1" data-go="1" aria-label="PharmaLens"><span class="fig" data-fig="graph"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>01</span>PharmaLens</span></a><a class="ix-card" href="#pj-2" data-go="2" aria-label="Apex F1 Archive"><span class="fig" data-fig="trace"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>02</span>Apex F1 Archive</span></a><a class="ix-card" href="#pj-3" data-go="3" aria-label="Dr.Data"><span class="fig" data-fig="scatter"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>03</span>Dr.Data</span></a><a class="ix-card" href="#pj-4" data-go="4" aria-label="Factory-Sim"><span class="fig" data-fig="line"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>04</span>Factory-Sim</span></a>
+      <a class="ix-card" href="#pj-1" data-go="1" aria-label="PharmaLens"><span class="fig" data-fig="graph"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>01</span>PharmaLens</span></a><a class="ix-card" href="#pj-2" data-go="2" aria-label="Apex F1 Archive"><span class="fig" data-fig="trace"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>02</span>Apex F1 Archive</span></a><a class="ix-card" href="#pj-3" data-go="3" aria-label="Dialogue models"><span class="fig" data-fig="turns"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>03</span>Dialogue models</span></a><a class="ix-card" href="#pj-4" data-go="4" aria-label="Vex AI"><span class="fig" data-fig="agent"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>04</span>Vex AI</span></a><a class="ix-card" href="#pj-5" data-go="5" aria-label="Dr.Data"><span class="fig" data-fig="scatter"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>05</span>Dr.Data</span></a><a class="ix-card" href="#pj-6" data-go="6" aria-label="Factory-Sim"><span class="fig" data-fig="line"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas></span><span class="ix-cap"><span>06</span>Factory-Sim</span></a>
     </div>
   </section>
 
@@ -883,7 +910,7 @@
       <figure class="fig f-big" data-fig="graph"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 01.1</span>Products, molecules and makers as one graph</figcaption></figure>
       <figure class="fig f-side" data-fig="coverage"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 01.2</span>Sources joined into one catalog</figcaption></figure>
       <div class="a-text">
-        <div class="tx"><p class="kicker">Live data platform · 2026</p><h3 class="font-orbitron">PharmaLens</h3><p>A live intelligence terminal for the Indian pharma market: 52 scheduled jobs pull CDSCO, NPPA, NSE, US FDA and WHO data into one linked catalog, with 63 metrics and reports every day.</p><p>An entity-linking engine records method, confidence and evidence for 900k+ links and places US FDA records on ~4,800 plants, scored by a risk model (AUROC 0.72, 3.8× top-decile lift).</p><p class="stackline">FastAPI · DuckDB · React · Docker · Azure</p><a class="cta" href="https://srv1.tailf3b6bc.ts.net/about" target="_blank" rel="noopener">Open live site <svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+        <div class="tx"><p class="kicker">Indian pharma terminal · 2026</p><h3 class="font-orbitron">PharmaLens</h3><p>52 scheduled jobs pull CDSCO, NPPA, NSE, US FDA and WHO data into one linked catalog, with 63 daily metrics and reports and a 17-tool Telegram analyst bot.</p><p>An entity-linking engine records method, confidence and evidence for 900k+ links and places US FDA records on ~4,800 plants, scored by a risk model (AUROC 0.72, 3.8× top-decile lift).</p><p class="stackline">FastAPI · DuckDB · React · Docker · Azure</p><a class="cta" href="https://srv1.tailf3b6bc.ts.net/about" target="_blank" rel="noopener">Open live site <svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
         <dl class="nums"><div><dt>543<small>K</small></dt><dd>Catalog</dd></div><div><dt>52<small></small></dt><dd>Scheduled jobs</dd></div><div><dt>900<small>K+</small></dt><dd>Entity links</dd></div><div><dt>0.72<small></small></dt><dd>Risk AUROC</dd></div></dl>
       </div>
     </div>
@@ -894,17 +921,42 @@
     <div class="sp-body layout-b">
       <figure class="fig f-wide" data-fig="trace"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 02.1</span>Speed trace, three laps, one circuit</figcaption></figure>
       <figure class="fig f-track" data-fig="track"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 02.2</span>Circuit outline from position data</figcaption></figure>
-      <div class="b-col"><div class="tx"><p class="kicker">Data corpus · 76 seasons</p><h3 class="font-orbitron">Apex F1 Archive</h3><p>Every Grand Prix since 1950 in one archive: results, timing and car telemetry from 2018, FIA documents, team radio and the people involved. It refreshes twice a day on Azure and powers a public 3D live-timing site and REST API.</p><p class="stackline">SQLite · Parquet · DuckDB · three.js</p><a class="cta" href="https://f1srv.tailf3b6bc.ts.net/" target="_blank" rel="noopener">Open live site <svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div>
+      <div class="b-col"><div class="tx"><p class="kicker">Data corpus · 76 seasons</p><h3 class="font-orbitron">Apex F1 Archive</h3><p>Every Grand Prix since 1950 in one archive: results, timing and car telemetry from 2018, FIA documents, team radio and the people involved. It refreshes twice a day on Azure. A public 3D site estimates live car positions from mini-sector splits, with no GPS, and a REST API has emailed keys and weekly rate limits.</p><p class="stackline">SQLite · Parquet · DuckDB · three.js</p><a class="cta" href="https://f1srv.tailf3b6bc.ts.net/" target="_blank" rel="noopener">Open live site <svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div>
       <div class="b-col b-note"><p class="kicker">What it can't answer yet</p><p>No telemetry before 2018 and no lap times before 1982. Team radio is audio only, not yet transcribed. 2026 FIA PDFs sit behind a bot check, so penalties that year are mostly titles.</p></div>
       <dl class="numlist"><div><dt>1,172<small></small></dt><dd>Grands Prix</dd></div><div><dt>570<small>M</small></dt><dd>Telemetry readings</dd></div><div><dt>8.7<small>M</small></dt><dd>Corner-speed rows</dd></div><div><dt>9,600<small></small></dt><dd>FIA documents</dd></div><div><dt>20,371<small></small></dt><dd>Radio clips</dd></div><div><dt>20<small>GB</small></dt><dd>Archive on disk</dd></div></dl>
     </div>
   </section>
 
-  <section class="spread s-c" id="pj-3" aria-label="Project 03: Dr.Data">
+  <section class="spread s-a" id="pj-3" aria-label="Project 03: Long-context dialogue models">
     <h2 class="vtitle font-orbitron"><span>Project</span> <b>03</b></h2>
+    <div class="sp-body layout-a">
+      <figure class="fig f-big" data-fig="turns"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 03.1</span>A 50-turn dialogue in two columns; the line marks turn 30</figcaption></figure>
+      <figure class="fig f-side" data-fig="pulls"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 03.2</span>All-time downloads: 8B 32,952, 3B 6,167</figcaption></figure>
+      <div class="a-text">
+        <div class="tx"><p class="kicker">Models · Hugging Face</p><h3 class="font-orbitron">Long-context dialogue models</h3><p>3B and 8B roleplay models that keep conversational context beyond 30 turns. Fine-tuned on 10K+ unique character dialogues averaging 50 turns, generated with DeepSeek-V4, and released in Q2–Q8 quantizations.</p><p class="stackline">Hugging Face · GGUF</p><a class="cta" href="https://huggingface.co/sinhal" target="_blank" rel="noopener">View models <svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+        <dl class="nums"><div><dt>39<small>K+</small></dt><dd>Downloads</dd></div><div><dt>30<small>+</small></dt><dd>Turns of context</dd></div><div><dt>10<small>K+</small></dt><dd>Training dialogues</dd></div><div><dt>2<small></small></dt><dd>Sizes, 3B and 8B</dd></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="spread s-d" id="pj-4" aria-label="Project 04: Vex AI">
+    <h2 class="vtitle font-orbitron"><span>Project</span> <b>04</b></h2>
+    <div class="sp-body layout-d">
+      <figure class="fig f-wide" data-fig="agent"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 04.1</span>One agent and the parts it runs</figcaption></figure>
+      <figure class="fig f-small" data-fig="solved"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 04.2</span>1,749 accepted submissions; dark = first try</figcaption></figure>
+      <div class="d-text">
+        <div class="arrow-line" aria-hidden="true"></div>
+        <div class="tx"><p class="kicker">Autonomous agent</p><h3 class="font-orbitron">Vex AI</h3><p>A persistent autonomous agent with scheduled task orchestration, resource locking, Obsidian/BM25 memory and browser control. It has automated competitive programming, GitHub issue-to-PR workflows and validated Kaggle QLoRA pipelines, with 2 models released.</p><a class="cta" href="https://github.com/Zephyr4772" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+        <div class="findings"><p class="kicker">In numbers</p><ul><li>Accepted submissions <b>1,749</b></li><li>First-try success <b>91%</b></li><li>Sabotage-verified tests <b>143</b></li><li>Modules <b>58</b></li><li>Lines of code <b>33K</b></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spread s-c" id="pj-5" aria-label="Project 05: Dr.Data">
+    <h2 class="vtitle font-orbitron"><span>Project</span> <b>05</b></h2>
     <div class="sp-body layout-c">
-      <div class="c-figs"><figure class="fig " data-fig="matrix"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 03.1</span>Leak check: one column predicts the label</figcaption></figure><figure class="fig " data-fig="models"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 03.2</span>Six-model bake-off vs shuffled labels</figcaption></figure></div>
-      <figure class="fig f-main" data-fig="scatter"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 03.3</span>Sabotage test: planted flaws, flagged</figcaption></figure>
+      <div class="c-figs"><figure class="fig " data-fig="matrix"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 05.1</span>Leak check: one column predicts the label</figcaption></figure><figure class="fig " data-fig="models"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 05.2</span>Six-model bake-off vs shuffled labels</figcaption></figure></div>
+      <figure class="fig f-main" data-fig="scatter"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 05.3</span>Sabotage test: planted flaws, flagged</figcaption></figure>
       <div class="c-text">
         <div class="tx"><p class="kicker">Tooling · FastAPI + scikit-learn</p><h3 class="font-orbitron">Dr.Data</h3><p>Decides whether a tabular dataset can support a stated use case before any training starts: profiling, leakage, signal against shuffled labels, and realistic validation.</p><p class="stackline">FastAPI · scikit-learn · React</p><a class="cta" href="https://github.com/Zephyr4772/Dr.Data" target="_blank" rel="noopener">View repo <svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
         <div class="findings"><p class="kicker">Validated by sabotage</p><ul><li>Leaky column <b>found</b></li><li>9% duplicate rows <b>found</b></li><li>Constant column <b>found</b></li><li>ID column <b>found</b></li><li>Label noise <b>6.5% est. vs 7.7% true</b></li></ul></div>
@@ -912,11 +964,11 @@
     </div>
   </section>
 
-  <section class="spread s-d" id="pj-4" aria-label="Project 04: Factory-Sim">
-    <h2 class="vtitle font-orbitron"><span>Project</span> <b>04</b></h2>
+  <section class="spread s-d" id="pj-6" aria-label="Project 06: Factory-Sim">
+    <h2 class="vtitle font-orbitron"><span>Project</span> <b>06</b></h2>
     <div class="sp-body layout-d">
-      <figure class="fig f-wide" data-fig="line"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 04.1</span>A six-station line with buffers; the bottleneck fills up</figcaption></figure>
-      <figure class="fig f-small" data-fig="gantt"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 04.2</span>Machine timeline with breakdowns</figcaption></figure>
+      <figure class="fig f-wide" data-fig="line"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 06.1</span>A six-station line with buffers; the bottleneck fills up</figcaption></figure>
+      <figure class="fig f-small" data-fig="gantt"><svg class="corner tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 11.5V0.5H11.5"/></svg><svg class="corner tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 0.5H11.5V11.5"/></svg><svg class="corner bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0.5V11.5H11.5"/></svg><svg class="corner br" viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 11.5H11.5V0.5"/></svg><canvas aria-hidden="true"></canvas><figcaption><span>Fig 06.2</span>Machine timeline with breakdowns</figcaption></figure>
       <div class="d-text">
         <div class="arrow-line" aria-hidden="true"></div>
         <div class="tx"><p class="kicker">Simulation · C++20</p><h3 class="font-orbitron">Factory-Sim</h3><p>A discrete-event simulator for production pipelines: bounded buffers with backpressure, breakdowns (MTBF/MTTR) and deadlock detection, with bit-reproducible runs, a browser editor (Factory Studio) and a one-click PDF health report.</p><p class="stackline">C++20 · CMake · Factory Studio</p><a class="cta" href="https://github.com/Zephyr4772/factory-sim" target="_blank" rel="noopener">View repo <svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
@@ -933,7 +985,7 @@
   </div>
   <p class="drawer-sub" id="drawer-sub"></p>
   <div class="drawer-body" id="drawer-body"></div>
-  <p class="drawer-foot">Sinhal Joshi © 2026</p>
+  <p class="drawer-foot">Sinhal Joshi © 2027</p>
 </aside>
 
 <script>
@@ -1040,12 +1092,14 @@ window.sampleSite = function (s, n) {
   }
   return { pos, col };
 };
-// Page four: GitHub activity for @Zephyr4772, from the GitHub API on 12 Dec 2026.
-// counts: 364 days from each year's Monday-first start (DAY0 below); totals, active days and streaks are per calendar year.
+// Every merged pull request in someone else's project, as [repo, [[number, what it fixed], …]] (1 Jan 2027).
+window.OSS = [["EvolvingLMMs-Lab/lmms-eval",[[2100,"Fifteen benchmarks could score a reply by an option it had ruled out, instead of the answer it ended on."],[2099,"Ten Video-MMMU and LongVideoBench variants crashed on load, and nine of them skipped questions with answer I or J."],[2078,"Three benchmarks took a letter from the reply's wording as the answer."],[2077,"The Video-MME variant with numbered options could not load, and could not read number replies."],[1997,"Four judge-scored tasks could not record a score: two gave every sample 0 and two crashed on the first sample."],[1996,"The SynthDoG text-reading benchmark reported a sum instead of an average, and a perfect transcription could not get full marks."],[1995,"LiveXiv marked correct answers wrong unless they started with the option letter (24 of 60 to 40 of 60 on the same replies)."],[1988,"MME-CoT listed empty table cells as answer options named nan, in all 1,130 prompts."],[1984,"OlympiadBench left out the shared setup of its physics problems, in 685 of 692 English questions of one task."],[1986,"The HiPhO physics benchmark showed models the examiners' marking scheme, which often states the answer, on 181 of 360 questions."],[1861,"The aria model crashed on text-only questions and unreadable videos, and reused the previous answer when generation failed."],[1732,"Reasoning AIME's maj@k meant more than half the samples are correct; it is now a vote over the answers."],[1730,"llava_hf answered text-only questions (half of ScienceQA) with the previous request's prompt and image; its chat variant crashed on them."],[1727,"ii-bench failed to load for everyone outside lmms-lab because its dataset was private; it now loads the authors' public release."],[1671,"Chat models were shown every image twice on STARE, MMT, Geometry3K, MathCanvas and PhysBench."],[1666,"The generic HF chat model loaded an Auto class with no generate()."],[1670,"Six multimodal models crashed on a single GPU."],[1668,"HF chat models failed every request under transformers 5."],[1667,"Checked every task config against the Hugging Face Hub and fixed 18 tasks pointing at data that doesn't exist."]]],["the-dual-space/pymoo",[[870,"An optimizer without crossover tested only its first solutions and kept wrong scores."],[871,"An interactive optimizer crashed when no solution met the constraints yet."],[872,"Removing duplicates with your own comparison function crashed."],[862,"An optimizer gave up at once when none of its first solutions met the constraints."],[865,"A quality measure for optimization results crashed with any weights."],[863,"An optimizer hung forever when asked to test one solution at a time."],[861,"An optimality check crashed on every problem without constraints."],[860,"Three constraint wrappers crashed on many problems, such as those with two objectives."],[859,"With one way of handling constraints, an optimization ignored its evaluation limit and never stopped."],[845,"Reference solutions of standard optimization test problems were wrong or crashed: 60% of the WFG2 front was not optimal."]]],["modelscope/evalscope",[[2582,"OlympiadBench left out the shared setup of its physics problems, in 685 of 692 scored English questions."],[2592,"Added XQuAD-IN and XorQA-IN, the last two IndicGenBench tasks: question answering in Indian languages, with 46,000 test questions."],[2587,"SIQA never showed the model the situation it was asked about; with it, Qwen2.5-1.5B goes from 41.4% to 58.8%."],[2220,"Added IndicGenBench FLORES-IN and CrossSum-IN: translation and summarization in 29 Indian languages, reproduced against the paper with BLOOMZ-7B."],[2235,"Added Global-MMLU and Global-MMLU-Lite (42 languages), with culturally sensitive vs agnostic accuracy in one run and four data quirks fixed."],[2209,"Local-model evals with temperature 0 crashed on Qwen and Llama instruct models; temperature 0 now means greedy decoding."],[2193,"Added MMLU-Indic: Sarvam AI's MMLU in 10 Indian languages, native and romanized (293,179 questions)."],[2085,"Added BBEH (BIG-Bench Extra Hard): 23 tasks with DeepMind's official scoring, matching it on all 460 BBEH Mini answers."],[2084,"Local-model evals failed on every sample after transformers 5.23; caught on the day of the release."]]],["wenet-e2e/wenet",[[2965,"The default speech encoder gave a recording different features in a batch with longer ones."],[2950,"A recording gave different speech features when it was batched with longer ones."],[2923,"Streaming speech recognition crashed with rotary position attention."],[2900,"Speech models could not stream with PyTorch's fast attention turned on: every encoder crashed on the first chunk."],[2899,"Branchformer speech models could not leave out one of their two branches: training or streaming crashed."],[2898,"Streaming E-Branchformer speech models lost part of their context between chunks, so the output was 22-23% off the full-utterance output; now they match."],[2860,"The Efficient Conformer speech models crashed in training and decoding after the attention cache changed format."]]],["espnet/espnet",[[7238,"Some speech models gave a different output each time, even in evaluation mode."],[7244,"Training a speaker separation model with the deep clustering recipe crashed on the first step."],[7236,"Speaker separation training crashed when three or more speakers were silent at the same moment."],[7239,"Dereverberation losses crashed with two speakers, and a universal speech enhancement recipe could not start."],[7237,"The de-emphasis augmentation hard-clipped its output (86% of samples on a test tone)."],[7240,"Speech enhancement applied the last category's loss weight to every batch, and applied it repeatedly with several losses."]]],["kornia/kornia",[[6953,"kornia 0.9.2 benchmark results for the T4, the free GPU on Kaggle and Colab: 24 result files, CPU and CUDA, eager and compiled."],[6959,"Every benchmark cell is timed at least three times, so slow ops no longer publish one sample with a spread of 0."],[6955,"Benchmark results record the SciPy and torchmorph versions behind their baseline columns."],[6954,"The docs digest no longer reports kornia-rs timings as Kornia's slowest op (8 wrong lines)."],[6899,"crop_by_indices now crops the same under torch.export, ONNX and torch.compile as in eager mode (ONNX error 0.99 to 1e-7)."],[6816,"AugmentationSequential is 22 to 37% faster on the GPU: transform matrices are built only when read. Outputs bitwise identical."]]],["modelscope/FunASR",[[4472,"On Python 3.12, speech models such as Paraformer were missing unless setuptools was installed too."],[4451,"The same recording could get different speaker labels each time it was processed."],[4245,"Paraformer speech recognition repeated or dropped characters because rounding matched tokens to the wrong audio frames."]]],["braindecode/braindecode",[[2074,"Part of an EEG attention block gave the same value at every moment of a recording."],[2044,"Invalid window sizes were accepted, and the error only came later when reading data."],[1985,"Two attention modules for EEG models returned NaN in half precision or after a strong artifact."]]],["uber/causalml",[[1265,"The confidence interval of a treatment effect missed the true value far too often."],[1159,"The instrumental-variable learner ignored its instrument: with a true effect of 1 it returned -0.28 (now 1.03)."],[1157,"The R-learner's confidence interval was too narrow when comparing several treatments."]]],["scikit-learn-contrib/category_encoders",[[681,"The mixed-model encoder crashed on a whole table if one column had no relation to the target."],[680,"The default James-Stein encoder trusted categories seen only once, and many rare ones hid the signal of the common ones."],[661,"The binary James-Stein encoder sometimes gave every category nearly the same value, as if the feature had no effect."]]],["MIC-DKFZ/nnUNet",[[3125,"Six loss trainers crashed in the second step of multi-GPU training without torch.compile."],[3124,"The search for the best model crashed or picked a worse one when a declared label never occurs in the data."],[3122,"The Dice and CE loss trainers mishandled the ignore label: training crashed, or learned to predict foreground everywhere (Dice 0.158 to 0.979 in a synthetic test)."]]],["blackjax-devs/blackjax",[[1119,"The ChEES sampler warmup crashed when a model parameter was a matrix, and could tune wrongly for single numbers."],[1114,"Pathfinder never considered the last step of its search, which is often the best one."],[1109,"Nested sampling's running evidence was too high when live points shared a likelihood value, such as under a hard constraint."]]],["recommenders-team/recommenders",[[2516,"A recommender could give a user the predicted ratings of someone else."],[2517,"A text-based recommender returned at most five items, however many were requested."]]],["embeddings-benchmark/mteb",[[6473,"Emotion classification crashed on Chinese, because nearly all Chinese texts had been filtered out."],[6471,"A translation benchmark tested French to English twice and never English to French."]]],["csinva/imodels",[[357,"A rule-based classifier failed to train when one class was rare."],[348,"The Bayesian rule set classifier crashed on small or cleanly separable data, ignored its seed, and took over a minute to start with 8 features."]]],["decoderesearch/circuit-tracer",[[144,"Changing a feature inside a model crashed in four cases, such as on the first layer or with nothing to change."],[143,"With the default backend, Gemma 3 circuit tracing used the wrong position encoding in every local attention layer."]]],["NeuroTechX/moabb",[[1467,"One flat EEG channel dropped three brain-signal classifiers to chance level, with no warning."],[1456,"The TDCA classifier was swamped by its regularization on EEG recorded in volts (one subject: 0.289 to 0.861)."]]],["ludwig-ai/ludwig",[[4273,"Pretrained text models such as BERT read the padding as if it were text."],[4244,"The sequence loss skipped the first sample of every batch; with one sample per batch the loss was NaN."]]],["obss/sahi",[[1592,"Merging or exporting object masks filled in their holes."],[1582,"Setting image_size failed for every Hugging Face detector except RT-DETR on transformers 5."]]],["ultralytics/ultralytics",[[27175,"ONNX models silently ran on the CPU with CUDA 12 PyTorch, because auto-install pulled a CUDA 13 onnxruntime-gpu."],[26624,"TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."]]],["PyThaiNLP/pythainlp",[[1628,"Reading a Thai date could turn December into January without an error."]]],["lenskit/lkpy",[[1296,"A recommendation metric crashed if a list had an item that is not in the dataset."]]],["Neywa-Labs/mlx-audio",[[1361,"A text-to-speech model misread numbers with thousands separators."]]],["roboflow/trackers",[[698,"Six object trackers lost every object if one frame lasted longer than the lost-track budget."]]],["Farama-Foundation/PettingZoo",[[1624,"The poker environments showed waiting players the legal moves of the player on turn, against their own docs."]]],["Farama-Foundation/Minari",[[427,"Printing an episode crashed if it was stored without extra info in the default file format."]]],["fangwei123456/spikingjelly",[[906,"The SlidingPSN neuron forgot earlier inputs when a long sequence was passed in pieces."]]],["open-compass/VLMEvalKit",[[1997,"The WeMath benchmark could not be scored with pandas 3, and failed judge calls were counted as 0."]]],["roboflow/rf-detr",[[1923,"F1, precision and recall counted detections inside COCO crowd regions as mistakes (F1 0.584 to 0.605 on a crowd-heavy subset)."]]],["microsoft/FLAML",[[1730,"Six documented Hugging Face metrics crashed, and chrF was optimized in the wrong direction."]]],["Unstructured-IO/unstructured",[[4978,"Chunking by title mixed text from different pages even when told to keep pages apart."]]],["feast-dev/feast",[[7439,"Exports to S3 with more than 1,000 files silently lost every row after the first 1,000 files."]]],["deepset-ai/haystack-core-integrations",[[4540,"The Optimum embedders could not load models saved by recent Sentence Transformers versions."]]],["aurelio-labs/semantic-router",[[899,"With Euclidean or Manhattan distance, the router picked the least similar route; scores now rank the closest route first on Postgres, Qdrant and Pinecone."]]],["roboflow/supervision",[[3398,"JSONSink crashed on dates and timestamps when it closed, after every frame was processed, and left a truncated file."]]],["decoderesearch/SAELens",[[861,"EleutherAI's sparse autoencoders loaded with wrong settings; reconstruction now matches the original library (unexplained variance 0.337 to 0.094 on one Pythia layer)."]]],["urchade/GLiNER",[[425,"evaluate() without labels asked each sentence mostly about its own gold types, so F1 was inflated and random (WNUT-17: 64 instead of 44)."]]],["huggingface/sentence-transformers",[[4674,"Hard-negative mining crashed above 16.7 million negatives while printing its summary, losing the mined dataset."]]],["executablebooks/markdown-it-py",[[486,"On Windows, redirecting the HTML output to a file crashed on characters outside cp1252, and --stdin misread UTF-8 input; redirected input and output are now UTF-8."]]],["kellyjonbrazil/jello",[[78,"On Windows, piped JSON was read and written as cp1252, so non-ASCII text crashed or was garbled; STDIN, files and output are now UTF-8."]]],["capitalone/datacompy",[[619,"Redirecting the comparison report to a file crashed on Windows; redirected output is now UTF-8."]]],["kellyjonbrazil/jc",[[918,"On Windows, `jc --kv < file` printed {} because a color-enabling call consumed the redirected input. Released in jc v1.26.3."]]],["mindee/doctr",[[2232,"Restored 8.9 and 12.0 points of word accuracy to the MASTER and SAR text recognizers, each missing a ReLU since a refactor."]]],["mauvilsa/jsonargparse",[[1035,"Config files are always saved and read as UTF-8; on Windows, non-ASCII values crashed save() and UTF-8 configs were misread."]]]];
+// Page four: GitHub activity for @Zephyr4772, from the GitHub API on 1 Jan 2027.
+// counts: 364 days from a Monday at each year's start (DAY0 below; 2026 begins on 5 Jan so that its last week shows); totals, active days and streaks are per calendar year.
 window.GH = (() => {
-  const DAYS = {"2025-04-30":5,"2025-05-01":3,"2025-05-05":4,"2025-05-06":1,"2025-05-08":3,"2025-05-12":3,"2025-05-17":1,"2025-05-22":1,"2025-06-04":3,"2025-06-08":2,"2025-06-16":2,"2025-06-21":1,"2025-06-24":2,"2025-06-26":4,"2025-07-05":2,"2025-07-06":1,"2025-07-23":2,"2025-08-04":1,"2025-08-07":1,"2025-08-13":2,"2025-08-21":1,"2025-08-25":5,"2025-09-10":4,"2025-09-11":1,"2025-09-17":1,"2026-01-28":1,"2026-01-30":5,"2026-02-05":2,"2026-02-06":2,"2026-02-12":3,"2026-03-08":4,"2026-04-20":4,"2026-04-22":5,"2026-04-25":1,"2026-04-27":2,"2026-05-08":5,"2026-05-18":2,"2026-05-25":3,"2026-05-26":6,"2026-05-27":5,"2026-05-28":28,"2026-05-29":26,"2026-06-10":7,"2026-06-12":14,"2026-06-25":1,"2026-08-23":8,"2026-08-24":5,"2026-08-25":4,"2026-09-23":4,"2026-10-10":1,"2026-10-11":29,"2026-10-12":6,"2026-10-13":5,"2026-10-14":10,"2026-10-15":10,"2026-10-17":1,"2026-10-18":1,"2026-10-26":13,"2026-10-27":23,"2026-10-28":9,"2026-10-29":5,"2026-11-02":15,"2026-11-03":32,"2026-11-06":2,"2026-11-10":4,"2026-11-11":3,"2026-11-12":4,"2026-11-13":27,"2026-11-14":4,"2026-11-15":4,"2026-11-16":4,"2026-11-17":3,"2026-11-18":8,"2026-11-19":23,"2026-11-20":12,"2026-11-21":3,"2026-11-22":2,"2026-11-23":8,"2026-11-24":14,"2026-11-25":3,"2026-11-26":11,"2026-11-27":4,"2026-11-28":2,"2026-11-29":2,"2026-11-30":27,"2026-12-01":12,"2026-12-02":3,"2026-12-07":6};
-  const DAY0 = { 2025: '2024-12-30', 2026: '2025-12-29' };
-  const META = {"2025":{"total":56,"active":25,"streak":2,"repos":18,"prs":0},"2026":{"total":502,"active":63,"streak":23,"repos":33,"prs":27}};
+  const DAYS = {"2025-04-30":5,"2025-05-01":3,"2025-05-05":4,"2025-05-06":1,"2025-05-08":3,"2025-05-12":3,"2025-05-17":1,"2025-05-22":1,"2025-06-04":3,"2025-06-08":2,"2025-06-16":2,"2025-06-21":1,"2025-06-24":2,"2025-06-26":4,"2025-07-05":2,"2025-07-06":1,"2025-07-23":2,"2025-08-04":1,"2025-08-07":1,"2025-08-13":2,"2025-08-21":1,"2025-08-25":5,"2025-09-10":4,"2025-09-11":1,"2025-09-17":1,"2026-01-30":3,"2026-02-05":1,"2026-02-06":1,"2026-02-12":2,"2026-03-08":2,"2026-04-20":3,"2026-04-22":5,"2026-04-25":1,"2026-04-27":2,"2026-05-08":5,"2026-05-18":2,"2026-05-25":3,"2026-05-26":6,"2026-05-27":5,"2026-05-28":28,"2026-05-29":26,"2026-06-10":7,"2026-06-12":14,"2026-06-25":1,"2026-08-23":8,"2026-08-24":5,"2026-08-25":4,"2026-09-23":4,"2026-10-10":1,"2026-10-11":29,"2026-10-12":6,"2026-10-13":5,"2026-10-14":10,"2026-10-15":10,"2026-10-17":1,"2026-10-18":1,"2026-10-26":13,"2026-10-27":23,"2026-10-28":9,"2026-10-29":5,"2026-11-02":15,"2026-11-03":32,"2026-11-06":2,"2026-11-10":4,"2026-11-11":3,"2026-11-12":4,"2026-11-13":27,"2026-11-14":4,"2026-11-15":4,"2026-11-16":4,"2026-11-17":3,"2026-11-18":8,"2026-11-19":23,"2026-11-20":12,"2026-11-21":3,"2026-11-22":2,"2026-11-23":8,"2026-11-24":14,"2026-11-25":3,"2026-11-26":11,"2026-11-27":4,"2026-11-28":2,"2026-11-29":2,"2026-11-30":27,"2026-12-01":12,"2026-12-02":3,"2026-12-07":6,"2026-12-12":3,"2026-12-13":3,"2026-12-15":15,"2026-12-16":7,"2026-12-18":8,"2026-12-21":26,"2026-12-22":40,"2026-12-23":130,"2026-12-24":5,"2026-12-25":46,"2026-12-26":6,"2026-12-27":9,"2026-12-28":16,"2026-12-29":23,"2026-12-30":32,"2026-12-31":4};
+  const DAY0 = { 2025: '2024-12-30', 2026: '2026-01-05' };
+  const META = {"2025":{"total":56,"active":25,"streak":2,"repos":18,"prs":0},"2026":{"total":866,"active":78,"streak":23,"repos":20,"prs":115}};
   const years = {};
   for (const y of Object.keys(META)) {
     const counts = [], d = new Date(DAY0[y] + 'T00:00:00Z');
@@ -1095,6 +1149,7 @@ window.drawFig = function (cv, kind, w, h) {
     for (let i = 0; i < n; i++) { const t = R(); dot(x1 + (x2 - x1) * t + (R() - .5) * j, y1 + (y2 - y1) * t + (R() - .5) * j, s, col); }
   };
   const label = (txt, x, y, col = MID, align = 'left') => { c.fillStyle = col; c.font = '600 9px "Michroma", ui-monospace, monospace'; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(txt, x, y); };
+  const big = (txt, x, y, col, align, px = 17) => { if (W < (w ? 340 : 260)) return; if (W < 500) px *= 0.7; label('', 0, 0, col, align); c.font = `700 ${px}px "Orbitron", ui-sans-serif, sans-serif`; c.fillText(txt, x, y); };   // survives being turned into grains
   const P = Math.min(W, H) * 0.1, X0 = P, Y0 = P, X1 = W - P, Y1 = H - P - 18;
   switch (kind) {
     case 'graph': {
@@ -1157,6 +1212,45 @@ window.drawFig = function (cv, kind, w, h) {
       vals.forEach((v, i) => { const h = v * (Y1 - Y0); for (let k = 0; k < h * bw * 0.12; k++) dot(X0 + i * bw + bw * 0.2 + R() * bw * 0.6, Y1 - R() * h, 1.3, INK); });
       const by = Y1 - 0.5 * (Y1 - Y0); for (let x = X0; x < X1; x += 6) seg(x, by, x + 3, by, 1.5, MID, 0.2, 1.2);
       label('- - -  SHUFFLED-LABEL BASELINE (0.50)', X1, Y0 - 10, MID, 'right');
+      break;
+    }
+    case 'turns': {   // 50 turns, alternating speakers, in two columns of 25
+      const n = 25, rh = (Y1 - Y0 - 14) / n, cw = (X1 - X0) * 0.44;
+      for (let t = 0; t < 50; t++) {
+        const col = t < n ? 0 : 1, x0 = col ? X1 - cw : X0, y = Y0 + 14 + (t % n) * rh, me = t % 2, len = cw * (0.35 + R() * 0.4);
+        const x = me ? x0 + cw - len : x0;
+        for (let k = 0; k < len * rh * 0.2; k++) dot(x + R() * len, y + R() * rh * 0.62, 1.3, me ? INK : MID);
+      }
+      
+      const y30 = Y0 + 14 + 5 * rh - rh * 0.19; seg(X1 - cw - 10, y30, X1 + 6, y30, 2.2, INK, 0.3, 1.3); big('30', X1 - cw - 14, y30, INK, 'right');
+      break;
+    }
+    case 'pulls': {   // all-time downloads, 1 Jan 2027
+      const rows = [['8B', 32952], ['3B', 6167]], rh = (Y1 - Y0) / rows.length;
+      rows.forEach(([l, v], i) => {
+        const y = Y0 + i * rh + rh * 0.22, w = (X1 - X0) * v / 32952;
+        big(l, X0, y - 4, INK, 'left');
+        const bh = Math.min(26, rh * 0.35);
+        for (let k = 0; k < w * bh * 0.22; k++) dot(X0 + R() * w, y + 9 + R() * bh, 1.3, INK);
+      });
+      break;
+    }
+    case 'agent': {
+      const cx = W / 2, cy = (Y0 + Y1) / 2, ry = (Y1 - Y0) * 0.36, rx = Math.min((X1 - X0) * 0.36, ry * 3.2), cr = Math.min(ry * 0.42, 34);
+      for (let i = 0; i < 2600; i++) { const a = R() * 6.283; dot(cx + Math.cos(a) * rx + (R() - .5) * 2, cy + Math.sin(a) * ry + (R() - .5) * 2, 1.2, MID); }
+      blob(cx, cy, cr, cr * cr * 1.1, INK, 1.4); big('VEX', cx, cy + cr + 16, INK, 'center');
+      ['SCHEDULER', 'LOCKS', 'MEMORY', 'BROWSER', 'GITHUB', 'KAGGLE'].forEach((l, i) => {
+        const a = -Math.PI / 2 + (i + 0.5) * Math.PI / 3, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry, k = cr / Math.hypot(x - cx, y - cy) * 1.25;
+        seg(cx + (x - cx) * k, cy + (y - cy) * k, x, y, 0.5, LIGHT, 0.6, 1.2);
+        blob(x, y, 9, 150, INK, 1.4);
+        const side = Math.cos(a) > 0.1 ? 1 : Math.cos(a) < -0.1 ? -1 : 0;
+        big(l, x + side * 18, y, INK, side > 0 ? 'left' : side < 0 ? 'right' : 'center', 15);
+      });
+      break;
+    }
+    case 'solved': {   // one mark per accepted submission, 91% of them dark
+      const n = 1749, wd = X1 - X0, hh = Y1 - Y0, cs = Math.sqrt(wd * hh / n), cols = Math.max(1, Math.floor(wd / cs)), rw = hh / Math.ceil(n / cols), ms = Math.max(1.6, Math.min(cs, rw) * 0.55);
+      for (let i = 0; i < n; i++) dot(X0 + (i % cols) * wd / cols, Y0 + Math.floor(i / cols) * rw, ms, i < n * 0.91 ? INK : LIGHT);
       break;
     }
     case 'line': {
@@ -1958,7 +2052,7 @@ const favicon = (() => {
 const tmpV = new THREE.Vector3(), tmpA = new THREE.Vector3(), rotM4 = new THREE.Matrix4(), rotE = new THREE.Euler();
 let spin = 0, roll = 0;
 function updatePageTwo(dt, t) {
-  const u = points.material.uniforms, inn = window.__p2in || 0, wpp = (2 * VIEW.halfH) / VIEW.H;
+  const u = points.material.uniforms, inn = (window.__p2in || 0) * (1 - (window.__pjf || 0)), wpp = (2 * VIEW.halfH) / VIEW.H;
   // the ball: rest pose until the grains arrive, then live physics
   if (morph < 0.3 || !ball.S.ready) ball.reset();
   else ball.step(dt);
@@ -2042,7 +2136,7 @@ function updatePageTwo(dt, t) {
   u.uPs.value = window.__ps ?? 1;
   u.uPV.value.set(VIEW.camX, VIEW.lookY, VIEW.halfW, VIEW.halfH);
   const op = THREE.MathUtils.smoothstep(morph, 0.75, 1.0) * (1 - THREE.MathUtils.smoothstep(morph2, 0.0, 0.25));
-  thread.visible = op > 0.01; thread.material.opacity = op;
+  thread.material.opacity = op * (1 - (window.__pjf || 0)); thread.visible = thread.material.opacity > 0.01;
   if (thread.visible) {
     const arr = threadGeo.attributes.position.array, prev = ball.P[ball.N - 1];
     for (let i = 0; i <= ball.N; i++) {
@@ -2350,8 +2444,8 @@ renderer.setAnimationLoop(() => {
     { tag: 'Live · 570M telemetry readings', title: 'Apex Formula 1 Archive',
       text: 'A 20 GB archive joining 76 seasons, 570M telemetry readings and 9,600 FIA documents, refreshed twice daily on Azure. Public 3D live timing estimates car positions from mini-sector splits, with no GPS, plus a REST API with per-key rate limits.',
       link: ['Open', 'https://f1srv.tailf3b6bc.ts.net/'] },
-    { tag: 'Open source · 27 merged PRs', title: 'Upstream fixes',
-      text: 'Across 9 projects including lmms-eval, evalscope, kornia, Ultralytics and doctr: mostly evaluation and inference bugs that give wrong results without an error.',
+    { tag: 'Open source · 115 merged PRs', title: 'Upstream fixes',
+      text: 'Across 44 projects including nnU-Net, lmms-eval, ESPnet, kornia and Ultralytics: mostly evaluation and inference bugs that give wrong results without an error.',
       link: ['GitHub', 'https://github.com/Zephyr4772'] },
     { tag: 'Agent · 143 tests', title: 'Vex ai',
       text: 'A persistent autonomous agent with scheduled tasks, resource locking, memory and browser control: 33K lines, 58 modules and 143 tests, each checked by deliberately breaking the code.' },
@@ -2370,7 +2464,7 @@ renderer.setAnimationLoop(() => {
     { tag: 'COCO val2017 · CPU and GPU runtimes', title: 'YOLO26 Inference Benchmark',
       text: 'Runtime choice beat model choice: OpenVINO INT8 ran YOLO26n at 9.8 ms against 52.7 ms in PyTorch, for about 1 mAP.',
       link: ['GitHub', 'https://github.com/Zephyr4772/yolo26-laptop-benchmark'] },
-    { tag: 'Hugging Face · 34,000+ downloads', title: 'Long-Context Dialogue Models',
+    { tag: 'Hugging Face · 39,000+ downloads', title: 'Long-Context Dialogue Models',
       text: '3B and 8B dialogue fine-tunes that keep context past 30 turns, released in Q2–Q8 quantizations.', link: ['Hugging Face', 'https://huggingface.co/sinhal'] },
   ];
   const ABOUT_ROWS = [
@@ -2378,7 +2472,12 @@ renderer.setAnimationLoop(() => {
     { tag: 'Dec 2025 – Apr 2026', title: 'Lead Software Developer, Blitz Innovation', text: 'Led front-end for two published Flutter apps (50–100 users, team of 6): real-time features and a SQL Server to PostgreSQL migration.' },
     { tag: '2026 – 2029', title: 'B.Tech CSE, KL University', text: 'Lateral entry, currently in second year.' },
     { tag: '2023 – 2026', title: 'Diploma in Computer Science, Darshan University', text: 'CGPA 8.14 / 10.' },
-    { tag: 'Tools', title: 'Stack', text: 'PyTorch · Hugging Face · vLLM · Unsloth · TRL · llama.cpp · ONNX Runtime · OpenVINO · TensorRT · FastAPI · React · Flutter' },
+    { tag: 'Skills', title: 'Languages', text: 'Python · SQL · TypeScript · JavaScript · C# · Dart · C++' },
+    { tag: 'Skills', title: 'LLMs', text: 'Pretraining · LoRA/QLoRA · GGUF/INT8 · evals · RAG · agents' },
+    { tag: 'Skills', title: 'Frameworks', text: 'PyTorch · Hugging Face · vLLM · llama.cpp · Ollama · scikit-learn' },
+    { tag: 'Skills', title: 'Inference', text: 'ONNX · TensorRT · OpenVINO' },
+    { tag: 'Skills', title: 'Data & web', text: 'FastAPI · DuckDB · PostgreSQL · React · Flutter' },
+    { tag: 'Skills', title: 'Infrastructure', text: 'Docker · Azure · Git · Linux' },
   ];
   const CONTACT = [
     { tag: 'Email', title: 'Email', text: 'Sinhalz4772@gmail.com', link: ['Write', 'mailto:Sinhalz4772@gmail.com'] },
@@ -2398,7 +2497,13 @@ renderer.setAnimationLoop(() => {
       body.innerHTML = WORK.map(row).join('');
     } else if (kind === 'about') {
       $('drawer-title').textContent = 'Profile'; $('drawer-sub').textContent = 'AI/ML Engineer';
-      body.innerHTML = `<p class="para">I build LLM systems and the evaluations that say whether they actually work: benchmarks with baselines, bootstrapped confidence intervals and contamination controls. I ship models and datasets on Hugging Face and care about what runs on a laptop CPU as much as on a GPU cluster.</p>` + ABOUT_ROWS.map(row).join('') + `<p class="para" style="margin-top:1rem">Astra's shape is adapted from a CC BY 4.0 model by Moon. <button class="foot-link" data-open="credits">Credits</button></p>`;
+      body.innerHTML = `<p class="para">I work on LLM training, evaluation and data infrastructure: dialogue models with 39,000+ downloads, data platforms joining 52 regulatory sources and 570M Formula 1 telemetry readings, and 115 merged open-source pull requests. I also build the evaluations that say whether LLM systems actually work: benchmarks with baselines, bootstrapped confidence intervals and contamination controls. I ship models and datasets on Hugging Face and care about what runs on a laptop CPU as much as on a GPU cluster.</p>` + ABOUT_ROWS.map(row).join('') + `<p class="para" style="margin-top:1rem">Astra's shape is adapted from a CC BY 4.0 model by Moon. <button class="foot-link" data-open="credits">Credits</button></p>`;
+    } else if (kind === 'oss') {
+      const all = window.OSS, n = all.reduce((t, [, prs]) => t + prs.length, 0);
+      $('drawer-title').textContent = 'Merged upstream'; $('drawer-sub').textContent = `${n} pull requests · ${all.length} projects`;
+      body.innerHTML = all.map(([repo, prs]) => `<details class="oss-p"><summary><span class="meta"><span class="row-title">${esc(repo.split('/')[1])}</span></span><b>${prs.length}</b></summary>
+        <ul>${prs.map(([p, what]) => `<li><a href="https://github.com/${esc(repo)}/pull/${p}" target="_blank" rel="noopener">${esc(what)}</a></li>`).join('')}</ul></details>`).join('');
+      body.scrollTop = 0;
     } else if (kind === 'credits') {
       $('drawer-title').textContent = 'Credits'; $('drawer-sub').textContent = 'Work this site builds on';
       body.innerHTML = `<div class="row"><div class="meta"><span class="tag">3D model · CC BY 4.0</span><span class="row-title">Astra's shape</span><span class="row-text">Adapted from <a href="https://sketchfab.com/3d-models/stargazing-through-the-attic-window-6b3e2a011f024ac6a6b123ed33d0ec28" target="_blank" rel="noopener">“Stargazing through the attic window”</a> by <a href="https://sketchfab.com/Moon_solstice" target="_blank" rel="noopener">Moon</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Only the geometry is used: it was re-sampled into particles, reposed and animated.</span></div></div>` + row({ tag: 'Libraries', title: 'three.js', text: 'Rendering, MIT licence.', link: ['Open', 'https://threejs.org'] }) + row({ tag: 'Type', title: 'Google Fonts', text: 'Orbitron, Michroma and Plus Jakarta Sans, SIL Open Font Licence.' });
@@ -2587,11 +2692,11 @@ renderer.setAnimationLoop(() => {
     yearsEl.innerHTML = G.list.map((y) => `<button role="tab" data-year="${y}" aria-selected="${y === year}">${y}</button>`).join('');
     $('lang-bar').innerHTML = G.langs.map(([n, p, c], i) => `<i style="flex:${p};background:${c};--d:${(i * 0.07).toFixed(2)}s" title="${esc(n)}"></i>`).join('');
     $('lang-list').innerHTML = G.langs.map(([n, p, c]) => `<li><b style="background:${c}"></b>${esc(n)} <span>${p}%</span></li>`).join('');
-    const DAY0 = { 2023: '2023-01-02', 2024: '2024-01-01', 2025: '2024-12-30', 2026: '2025-12-29' };
+    const DAY0 = { 2023: '2023-01-02', 2024: '2024-01-01', 2025: '2024-12-30', 2026: '2026-01-05' };
     function fill() {
       const Y = G.years[year];
       $('p4-desc').textContent = `Contributions in ${year}, one column per day. Drag to tilt; hover for a day.`;
-      const stats = [['New repos', Y.repos, 40, ''], ['Merged PRs', Y.prs, 30, ''], ['Longest streak', Y.streak, 30, 'd'], ['Active days', Y.active, 120, '']];
+      const stats = [['New repos', Y.repos, 40, ''], ['Merged PRs', Y.prs, 130, ''], ['Longest streak', Y.streak, 40, 'd'], ['Active days', Y.active, 120, '']];
       st.innerHTML = stats.map(([label, val, max, unit], i) => `
         <div class="pst"><small>${esc(label)}</small><b><span data-to="${val}">0</span>${unit ? `<em>${esc(unit)}</em>` : ''}</b>
           <span class="bt"><i style="--w:${Math.max(4, Math.min(100, (val / max) * 100)).toFixed(1)}%;--d:${(0.08 * i).toFixed(2)}s"></i></span></div>`).join('');
@@ -2866,25 +2971,36 @@ renderer.setAnimationLoop(() => {
 
   // the stats viewer: Models / Datasets toggle, arrows, bars and a line that fill on arrival
   const viewer = (() => {
-    // Figures from the Hugging Face API (12 Dec 2026).
+    // Figures from the Hugging Face API (1 Jan 2027). Each fix shows numbers from its pull request.
     const DATA = {
+      fixes: [
+        {"name": "nnU-Net", "type": "Medical imaging · 3 merged", "desc": "Losses mishandled ignored regions, so models learned the wrong areas. Also fixed multi-GPU training crashes.", "link": "https://github.com/MIC-DKFZ/nnUNet/pull/3122", "ba": ["Dice score, synthetic test", "0.158", "0.979"]},
+        {"name": "lmms-eval", "type": "Multimodal evaluation · 19 merged", "desc": "A physics benchmark showed models its marking scheme. Also fixed images shown twice and mis-scored answers.", "link": "https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1986", "ba": ["Questions leaking the marking scheme", "181 / 360", "0"]},
+        {"name": "evalscope", "type": "LLM evaluation · 9 merged", "desc": "SIQA never showed the situation it asked about. Also added BBEH, MMLU-Indic, Global-MMLU and IndicGenBench (29 Indian languages).", "link": "https://github.com/modelscope/evalscope/pull/2587", "ba": ["SIQA accuracy, Qwen2.5 1.5B", "41.4%", "58.8%"]},
+        {"name": "pymoo", "type": "Optimization · 10 merged", "desc": "Reference solutions of standard test problems were wrong. Also fixed optimizers that never stopped or kept wrong scores.", "link": "https://github.com/the-dual-space/pymoo/pull/845", "ba": ["Reference points not optimal, WFG2", "60%", "0%"]},
+        {"name": "kornia", "type": "Computer vision · 6 merged", "desc": "Crops now match after ONNX export and torch.compile. Also made AugmentationSequential 22–37% faster on GPU.", "link": "https://github.com/kornia/kornia/pull/6899", "ba": ["Largest error after ONNX export", "0.99", "1e-7"]},
+        {"name": "WeNet", "type": "Speech recognition · 7 merged", "desc": "Streaming models lost context between chunks or crashed. They now give the same output as the full recording.", "link": "https://github.com/wenet-e2e/wenet/pull/2898", "ba": ["Streaming output, difference", "22–23%", "6e-7"]},
+        {"name": "ESPnet", "type": "Speech processing · 6 merged", "desc": "Dropout stayed on in evaluation, so results changed on every run. Also fixed crashes in speech separation training.", "link": "https://github.com/espnet/espnet/pull/7238", "ba": ["Difference between identical runs", "7.4%", "0"]},
+        {"name": "Uber CausalML", "type": "Causal inference · 3 merged", "desc": "An instrumental-variable learner ignored its instrument. Also corrected two confidence intervals.", "link": "https://github.com/uber/causalml/pull/1159", "ba": ["Estimate when the true effect is 1", "−0.28", "1.03"]},
+        {"name": "docTR", "type": "Text recognition · 1 merged", "desc": "Restored lost accuracy in two text recognizers: 12.0 points for SAR and 8.9 for MASTER.", "link": "https://github.com/mindee/doctr/pull/2232", "ba": ["Words read correctly, SAR", "64.1%", "76.1%"]},
+      ],
       models: [
         { name: 'Long-Context Dialogue 8B', type: 'Model · 8B · Hugging Face', desc: 'Dialogue fine-tune that keeps context past 30 turns, trained on 10K+ unique characters and ~50-turn dialogues, released in Q2–Q8 quantizations.', link: 'https://huggingface.co/sinhal',
-          stats: [['Downloads', 28462, 30000, '', false], ['Last 30 days', 15520, 30000, '', false], ['Likes', 38, 50, '', false]] },
+          stats: [['Downloads', 32952, 35000, '', false], ['Last 30 days', 11683, 35000, '', false], ['Likes', 42, 50, '', false]] },
         { name: 'Long-Context Dialogue 3B', type: 'Model · 3B · 4-bit · Hugging Face', desc: 'The smaller sibling: the same long-dialogue tuning in a size that runs on a laptop.', link: 'https://huggingface.co/sinhal',
-          stats: [['Downloads', 5348, 30000, '', false], ['Last 30 days', 1140, 30000, '', false], ['Likes', 10, 50, '', false]] },
+          stats: [['Downloads', 6167, 35000, '', false], ['Last 30 days', 1370, 35000, '', false], ['Likes', 11, 50, '', false]] },
       ],
       datasets: [
         { name: 'Indian SC Judgments', type: 'Dataset · Corpus', desc: 'Supreme Court judgments converted from raw court PDFs; the corpus behind Lex.ai.', link: 'https://huggingface.co/datasets/sinhal/Indian_Supreme_Court_Judgments',
-          stats: [['Rows', 41876, 50000, '', false], ['Downloads', 1004, 1200, '', false], ['Likes', 2, 10, '', false]] },
+          stats: [['Rows', 41876, 50000, '', false], ['Downloads', 1178, 1400, '', false], ['Likes', 2, 10, '', false]] },
         { name: 'Agent Step-Guard Bench', type: 'Dataset · Benchmark', desc: '61 hand-written agent transcripts with four guard decisions each.', link: 'https://huggingface.co/datasets/sinhal/agent-step-guard-bench',
-          stats: [['Rows', 244, 500, '', false], ['Transcripts', 61, 100, '', false], ['Downloads', 186, 1200, '', false]] },
+          stats: [['Rows', 244, 500, '', false], ['Transcripts', 61, 100, '', false], ['Downloads', 268, 1400, '', false]] },
         { name: 'SC Outcome Bench', type: 'Dataset · Benchmark', desc: 'Appeal outcomes with the decision removed; 2023–24 and 1995–2005 cases with matched labels.', link: 'https://huggingface.co/datasets/sinhal/indian-sc-outcome-bench',
-          stats: [['Cases', 380, 500, '', false], ['Models run', 5, 10, '', false], ['Downloads', 189, 1200, '', false]] },
+          stats: [['Cases', 380, 500, '', false], ['Models run', 5, 10, '', false], ['Downloads', 250, 1400, '', false]] },
       ],
     };
     const root = $('viewer'), body = $('v-body'), count = $('v-count');
-    let kind = 'models', idx = 0;
+    let kind = 'fixes', idx = 0;
     const fmt = (n, u) => (n >= 10000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'K' : n.toLocaleString('en-US')) + u;
     // (unused) weekly series helper
     function series(seed) {
@@ -2895,7 +3011,7 @@ renderer.setAnimationLoop(() => {
     function render() {
       const list = DATA[kind], it = list[idx];
       count.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
-      const anyPh = it.stats.some((s) => s[4]);
+      const stats = it.stats || [], anyPh = stats.some((s) => s[4]);
       const pts = series(idx + (kind === 'models' ? 1 : 7)), W = 200, H = 34;
       const xy = pts.map((v, i) => [(i / (pts.length - 1)) * W, H - v * H]);
       const line = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
@@ -2904,12 +3020,13 @@ renderer.setAnimationLoop(() => {
         <div class="v-head"><span class="tag">${esc(it.type)}</span>${anyPh ? '<span class="ph-pill">Placeholder</span>' : ''}</div>
         <h3 class="v-name"><a href="${esc(it.link)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(it.name)} ↗</a></h3>
         <p class="v-desc">${esc(it.desc)}</p>
-        <div class="bars">${it.stats.map(([label, val, max, unit, ph], i) => `
+        ${it.ba ? `<div class="ba"><p class="ba-label">${esc(it.ba[0])}</p><b class="was"><span class="sr-only">Before: </span>${esc(it.ba[1])}</b><span class="to" aria-hidden="true"></span><b><span class="sr-only">After: </span>${esc(it.ba[2])}</b></div>
+        <button class="small-btn all-fixes" data-open="oss">All 115 merged</button>` : `<div class="bars">${stats.map(([label, val, max, unit, ph], i) => `
           <div class="bar${ph ? ' ph' : ''}"><span>${esc(label)}</span>
             <span class="bt"><i style="--w:${Math.max(3, Math.min(100, (val / max) * 100)).toFixed(1)}%;--d:${(0.08 * i).toFixed(2)}s"></i></span>
             <span class="bv" data-to="${val}" data-unit="${esc(unit)}">0${esc(unit)}</span></div>`).join('')}
         </div>
-        <p class="spark-label"><span>Hugging Face, all-time · 12 Dec 2026</span></p>
+        <p class="spark-label"><span>Hugging Face, all-time · 1 Jan 2027</span></p>`}
       `;
       const path = body.querySelector('.line');
       if (path) path.style.setProperty('--len', Math.ceil(path.getTotalLength ? path.getTotalLength() * 1.2 : 400));
@@ -2934,6 +3051,7 @@ renderer.setAnimationLoop(() => {
       root.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
       render();
     }));
+    body.addEventListener('click', (e) => { if (e.target.closest('[data-open="oss"]')) window.portfolioOpen('oss'); });
     $('v-prev').addEventListener('click', () => { idx = (idx - 1 + DATA[kind].length) % DATA[kind].length; render(); });
     $('v-next').addEventListener('click', () => { idx = (idx + 1) % DATA[kind].length; render(); });
     render();
@@ -3062,7 +3180,7 @@ const sandText = (() => {
     other: ["Noted. Try asking about his projects or experience.", "Have you seen the F1 archive yet? It's live.", "I'm mostly sand and three.js, but I know his work well.", "Ask me about PharmaLens, the F1 archive or his open-source fixes.", "Scroll down for the projects. I'll wait here."],
     question: ["Good question. The Work tab has the details.", "Short answer: he builds LLM systems and tests whether they work. Long answer: scroll down.", "Ask him directly. His email is on the contact page."],
     soft: ["Thank you. I'll pass that on.", "Kind of you. Detachment reset.", "Appreciated. Now go look at the projects."],
-    work: ["His work? PharmaLens, an F1 archive and 27 merged open-source PRs. It's under Work.", "He built an eval that caught a guard model accepting false 'done' claims. See the Work tab.", "His models on Hugging Face have passed 34K downloads. Not bad for a student."],
+    work: ["His work? PharmaLens, an F1 archive and 115 merged open-source PRs. It's under Work.", "He built an eval that caught a guard model accepting false 'done' claims. See the Work tab.", "His models on Hugging Face have passed 39K downloads. Not bad for a student."],
     deny: ["Leaving already? The projects are one scroll down.", "You haven't seen the F1 archive yet.", "Before you go: he's open to internships from January 2027.", "I'll pretend you said 'show me the projects'."],
     bargain: ["Stay for one project. PharmaLens is a good one.", "Two minutes. That's all the work section takes.", "What if I just show you the open-source fixes?", "The contact page is right at the bottom, if that helps."],
     desperate: ["Fine, but take his email with you.", "At least check the contact page on your way out.", "I'll keep the grid warm.", "It's just sand. I'll be fine."],
